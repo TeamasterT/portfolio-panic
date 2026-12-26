@@ -33,6 +33,35 @@
     animation:floaty 7s ease-in-out infinite;opacity:.85}
   @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
 
+  /* ---------- SHOP LINK BAR ---------- */
+  .shopbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:14px;padding:8px 8px 8px 16px;border-radius:999px;
+    background:rgba(3,26,36,.62);border:2px solid rgba(255,255,255,.14);
+    box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .shopbrand{display:inline-flex;align-items:center;gap:9px;color:#fff8ec;text-decoration:none;
+    font-family:"Fredoka";font-weight:600;font-size:1rem;letter-spacing:.02em;white-space:nowrap}
+  .shopbrand .dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;
+    background:radial-gradient(circle at 32% 28%,#a7f3c9,#22c55e 65%,#0a7a3d);
+    box-shadow:0 0 0 3px rgba(94,234,168,.22)}
+  .shopbrand:hover{color:#ffd23f}
+  .shopbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;
+    font-family:"Fredoka";font-weight:700;font-size:.92rem;color:#6b3a00;
+    background:linear-gradient(180deg,#ffe9a8,#ffd23f);border-radius:999px;padding:9px 18px;
+    box-shadow:0 4px 0 #b45309;transition:transform .1s,box-shadow .1s}
+  .shopbtn:hover{transform:translateY(-1px)}
+  .shopbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
+  .shopcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    border-radius:999px;padding:15px 34px;font-family:"Fredoka";font-weight:700;font-size:1.15rem;color:#6b3a00;
+    background:linear-gradient(180deg,#ffe9a8,#ffd23f 55%,#ffb020);
+    box-shadow:0 7px 0 #b45309,0 16px 30px rgba(0,0,0,.4);transition:transform .1s,box-shadow .1s}
+  .shopcta:active{transform:translateY(5px);box-shadow:0 2px 0 #b45309}
+  .shopnote{text-align:center;color:#a9c9d4;font-weight:800;font-size:.88rem;margin:16px 0 0}
+  @media(max-width:480px){
+    .shopbar{margin-bottom:10px;padding-left:13px}
+    .shopbrand{font-size:.9rem}
+    .shopbtn{font-size:.85rem;padding:8px 14px}
+  }
+
   .screen{display:none}
   .screen.on{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
@@ -285,6 +314,11 @@
 
 <div class="stage">
 
+  <header class="shopbar">
+    <a class="shopbrand" href="https://shop.inkresearch.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>INK Research Merch</a>
+    <a class="shopbtn" href="https://shop.inkresearch.com" target="_blank" rel="noopener">Shop merch &#8599;</a>
+  </header>
+
   <!-- ============ START ============ -->
   <section id="scrStart" class="screen on">
     <div class="poster">
@@ -408,8 +442,10 @@
       </div>
       <div class="endbtns">
         <button class="againbtn" id="btnAgain">↻ &nbsp;TRADE AGAIN</button>
+        <a class="shopcta" href="https://shop.inkresearch.com" target="_blank" rel="noopener">Shop INK Research Merch &#8599;</a>
         <button class="copybtn" id="btnCopy">Copy my score</button>
       </div>
+      <p class="shopnote">Done trading? Take the market home — shop the merch.</p>
       <p class="keys" id="copyMsg"></p>
     </div>
   </section>
